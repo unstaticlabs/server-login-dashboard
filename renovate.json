@@ -1,0 +1,30 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "dependencyDashboard": true,
+  "automerge": false,
+  "packageRules": [
+    {
+      "description": "Group patch and minor updates into one weekly pull request.",
+      "matchUpdateTypes": [
+        "patch",
+        "minor"
+      ],
+      "groupName": "weekly patch and minor updates",
+      "schedule": [
+        "before 6am on monday"
+      ]
+    },
+    {
+      "description": "Majors always get their own pull request, with a label.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "labels": [
+        "renovate/major-update"
+      ]
+    }
+  ]
+}
