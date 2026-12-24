@@ -133,6 +133,9 @@ remote="$fixture/remote.git"
 enrolled="$fixture/enrolled"
 publisher="$fixture/publisher"
 git clone --quiet --bare "$tree" "$remote"
+# The checkout can be another branch or a detached pull request head.
+git -C "$remote" update-ref refs/heads/main "$(git -C "$tree" rev-parse HEAD)"
+git -C "$remote" symbolic-ref HEAD refs/heads/main
 git clone --quiet "$remote" "$enrolled"
 git clone --quiet "$remote" "$publisher"
 git -C "$publisher" config user.name 'Dashboard tests'
